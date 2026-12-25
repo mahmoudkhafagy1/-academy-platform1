@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المستقبل | كورسات البرمجة والذكاء الاصطناعي والروبوتكس</title>
+    <!-- خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        cyber: {
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            dark: '#0b0f19',
+                            card: '#111827',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* تأثيرات الإضاءة والزجاج */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-btn {
+            box-shadow: 0 0 22px rgba(99, 102, 241, 0.35);
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.55);
+        }
+        /* إخفاء شريط التمرير مع الحفاظ على التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- خلفية تقنية مضيئة -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 glass-card border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="showPublicView()">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa-solid fa-robot text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight" id="siteTitleHeader">أكاديمية المستقبل للـ AI</h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">البرمجة • الروبوتكس • الذكاء الاصطناعي</p>
+                    </div>
+                </div>
+
+                <!-- الروابط والأزرار -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <a href="#courses" onclick="showPublicView()" class="hidden md:inline-block text-sm font-semibold hover:text-indigo-500 transition">الكورسات</a>
+                    <a href="#booking" onclick="showPublicView()" class="hidden md:inline-block text-sm font-semibold hover:text-indigo-500 transition">حجز مقعد</a>
+                    
+                    <!-- زر تبديل الوضع الليلي/النهاري -->
+                    <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition" title="تبديل المظهر">
+                        <i id="themeIcon" class="fa-solid fa-sun text-amber-400 text-lg"></i>
+                    </button>
+
+                    <!-- زر لوحة تحكم الأدمن -->
+                    <button onclick="openAdminLoginModal()" class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-lg transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>لوحة الأدمن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- الواجهة العامة للزوار والطلاب -->
+    <!-- ========================================== -->
+    <main id="publicView" class="flex-1">
+        <!-- قسم البداية (Hero Section) -->
+        <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-xs sm:text-sm font-bold mb-6">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>الحجز متاح الآن للدفعة الجديدة — خصومات تصل إلى 50%</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                    اصنع مستقبلك في عالم <br class="hidden sm:block">
+                    <span class="gradient-text">الذكاء الاصطناعي والروبوتكس والبرمجة</span>
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    برامج عملية متكاملة بإشراف مهندسي ذكاء اصطناعي متخصصين. احجز مكانك الآن أونلاين واحصل فوراً على كود الحجز الخاص بك لتأكيد مقعدك ومتابعة حضورك.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#booking" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-extrabold text-base glow-btn transition transform hover:-translate-y-1 flex items-center gap-2">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>احجز مقعدك الآن</span>
+                    </a>
+                    <a href="#courses" class="px-8 py-4 rounded-2xl glass-card font-bold text-base hover:border-indigo-500/60 transition flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                        <span>استعرض الكورسات</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الكورسات الثلاثة -->
+        <section id="courses" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-cyan-500 font-bold text-sm tracking-wider">المسارات التدريبية المتاحة</span>
+                <h3 class="text-2xl sm:text-4xl font-black mt-2">اختر الكورس المناسب لك</h3>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">كل كورس مصمم بعناية لدمج الأساس النظري مع التطبيق العملي الحقيقي</p>
+            </div>
+
+            <!-- شبكة الكورسات (يتم توليدها ديناميكياً من الإعدادات) -->
+            <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- ستملأ بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم نموذج حجز الطلاب -->
+        <section id="booking" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl border border-indigo-500/20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"></div>
+                
+                <div class="text-center mb-8">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-black">نموذج حجز مقعد جديد</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">املأ بياناتك بدقة للحصول على كود الحجز الفريد الخاص بك (لا يُسمح بتكرار الاسم أو رقم الهاتف)</p>
+                </div>
+
+                <!-- رسائل الخطأ في النموذج -->
+                <div id="bookingErrorBox" class="hidden mb-6 p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-sm font-bold flex items-center gap-3">
+                    <i class="fa-solid fa-circle-exclamation text-xl shrink-0"></i>
+                    <span id="bookingErrorText"></span>
+                </div>
+
+                <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                    <!-- اختيار الكورس -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-2">اختر الكورس <span class="text-rose-500">*</span></label>
+                            <select id="studentCourse" onchange="toggleBacGradeField()" required class="w-full px-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none transition font-semibold">
+                                <!-- تملأ ديناميكياً -->
+                            </select>
+                        </div>
+
+                        <!-- حقل اختيار الصف الدراسي للبكالوريا (يظهر فقط عند اختيار البكالوريا) -->
+                        <div id="bacGradeWrapper" class="hidden sm:col-span-2">
+                            <label class="block text-sm font-bold mb-2">اختر الصف الدراسي (للبكالوريا) <span class="text-rose-500">*</span></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-300 dark:border-slate-700 cursor-pointer hover:border-indigo-500 transition bg-slate-100 dark:bg-slate-900/80">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="bacGrade" value="الصف الأول بكالوريا" checked class="w-4 h-4 accent-indigo-600">
+                                        <span class="font-bold text-sm">الصف الأول بكالوريا</span>
+                                    </div>
+                                    <span id="bac1PriceTag" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400">200 جنيه/شهر</span>
+                                </label>
+                                <label class="flex items-center justify-between p-4 rounded-2xl border border-slate-300 dark:border-slate-700 cursor-pointer hover:border-indigo-500 transition bg-slate-100 dark:bg-slate-900/80">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="bacGrade" value="الصف الثاني بكالوريا" class="w-4 h-4 accent-indigo-600">
+                                        <span class="font-bold text-sm">الصف الثاني بكالوريا</span>
+                                    </div>
+                                    <span id="bac2PriceTag" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400">250 جنيه/شهر</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- الاسم الكامل -->
+                        <div>
+                            <label class="block text-sm font-bold mb-2">الاسم الكامل (ثلاثي على الأقل) <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="studentName" required placeholder="مثال: أحمد محمد علي" class="w-full pr-11 pl-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- رقم الهاتف -->
+                        <div>
+                            <label class="block text-sm font-bold mb-2">رقم الهاتف (واتساب) <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <i class="fa-solid fa-phone absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="tel" id="studentPhone" required placeholder="01xxxxxxxxx" dir="ltr" class="w-full text-right pr-11 pl-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- البريد الإلكتروني -->
+                        <div>
+                            <label class="block text-sm font-bold mb-2">البريد الإلكتروني <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <i class="fa-solid fa-envelope absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="email" id="studentEmail" required placeholder="example@gmail.com" dir="ltr" class="w-full text-right pr-11 pl-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- السن أو الصف الدراسي -->
+                        <div>
+                            <label class="block text-sm font-bold mb-2">السن / الصف الدراسي <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <i class="fa-solid fa-graduation-cap absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="studentAge" required placeholder="مثال: 15 سنة / أولى ثانوي" class="w-full pr-11 pl-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-600 hover:opacity-95 text-white font-black text-lg shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3 mt-4">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>تأكيد الحجز وإصدار كود الطالب</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- لوحة تحكم الأدمن (Admin Dashboard) -->
+    <!-- ========================================== -->
+    <section id="adminDashboardView" class="hidden flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <!-- شريط العنوان والإجراءات -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-1">
+                    <span class="flex items-center gap-1.5 text-emerald-400">
+                        <i class="fa-solid fa-circle text-[8px] animate-pulse"></i>
+                        <span>تم التحقق بنجاح — صلاحيات المدير الكاملة مفعّلة</span>
+                    </span>
+                    <span id="firebaseStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                        <i class="fa-solid fa-database"></i>
+                        <span>وضع محلي (جاري الاتصال...)</span>
+                    </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black">لوحة تحكم الإدارة والطلاب</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="openAddStudentModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 transition shadow-lg">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>إضافة طالب يدوياً</span>
+                </button>
+                <button onclick="exportToCSV('all')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold flex items-center gap-2 transition shadow-lg">
+                    <i class="fa-solid fa-file-excel"></i>
+                    <span>تصدير الكل (Excel)</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 border border-rose-500/30 text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- الإحصائيات السريعة -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">إجمالي الطلاب المسجلين</span>
+                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-users"></i></div>
+                </div>
+                <div id="statTotalStudents" class="text-3xl font-black">0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">الروبوتكس والـ AI</span>
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+                </div>
+                <div id="statRobotics" class="text-3xl font-black text-cyan-400">0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">البكالوريا / بايثون</span>
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-code"></i></div>
+                </div>
+                <div class="text-xl font-black mt-2"><span id="statBac" class="text-amber-400">0</span> بكالوريا | <span id="statPython" class="text-emerald-400">0</span> بايثون</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">الإيرادات المتوقعة</span>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-coins"></i></div>
+                </div>
+                <div id="statRevenue" class="text-2xl font-black text-emerald-400">0 جنيه</div>
+            </div>
+        </div>
+
+        <!-- التبويبات (Tabs) -->
+        <div class="flex flex-wrap items-center gap-2 mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <button onclick="switchAdminTab('all')" id="tab-all" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white transition">جميع الطلاب</button>
+            <button onclick="switchAdminTab('robotics')" id="tab-robotics" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">طلاب الأردوينو والروبوتكس</button>
+            <button onclick="switchAdminTab('python')" id="tab-python" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">طلاب بايثون</button>
+            <button onclick="switchAdminTab('bac1')" id="tab-bac1" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">بكالوريا (الصف الأول)</button>
+            <button onclick="switchAdminTab('bac2')" id="tab-bac2" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition">بكالوريا (الصف الثاني)</button>
+            <button onclick="switchAdminTab('settings')" id="tab-settings" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-amber-500/15 text-amber-500 border border-amber-500/30 hover:bg-amber-500/25 transition mr-auto flex items-center gap-2">
+                <i class="fa-solid fa-sliders"></i>
+                <span>إدارة الموقع والأمان</span>
+            </button>
+        </div>
+
+        <!-- محتوى جداول الطلاب -->
+        <div id="adminStudentsSection" class="glass-card rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-search absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="بحث بالاسم، الرقم، أو الكود..." class="pr-10 pl-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:border-indigo-500 w-64">
+                    </div>
+                    <!-- فلتر الصف الدراسي للبكالوريا -->
+                    <select id="bacGradeFilter" onchange="renderAdminTable()" class="hidden px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold outline-none">
+                        <option value="all">الكل (أولى + تانية)</option>
+                        <option value="الصف الأول بكالوريا">الصف الأول بكالوريا</option>
+                        <option value="الصف الثاني بكالوريا">الصف الثاني بكالوريا</option>
+                    </select>
+                </div>
+                <button id="exportCurrentBtn" onclick="exportToCSV(currentAdminTab)" class="px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 hover:bg-emerald-500/25 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span>تصدير هذا القسم (Excel CSV)</span>
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                            <th class="py-3 px-3">الكود</th>
+                            <th class="py-3 px-3">اسم الطالب</th>
+                            <th class="py-3 px-3">رقم الهاتف</th>
+                            <th class="py-3 px-3">الكورس / الصف</th>
+                            <th class="py-3 px-3">السن/المرحلة</th>
+                            <th class="py-3 px-3">الحالة (الدفع/الحضور)</th>
+                            <th class="py-3 px-3">تاريخ الحجز</th>
+                            <th class="py-3 px-3 text-center">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminStudentsTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-sm">
+                        <!-- تملأ بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyTableMessage" class="hidden text-center py-12 text-slate-500 dark:text-slate-400">
+                <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
+                <p class="font-bold">لا توجد بيانات طلاب في هذا القسم حالياً.</p>
+            </div>
+        </div>
+
+        <!-- قسم إدارة محتوى الموقع والإعدادات -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">البريد الإلكتروني المسجل للأدمن</label>
+                        <input type="email" id="settingAdminEmail" dir="ltr" class="w-full text-right px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">كلمة مرور الأدمن</label>
+                        <input type="text" id="settingAdminPass" dir="ltr" class="w-full text-right px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none focus:border-amber-500">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold mb-2">طريقة التحقق بخطوتين (2FA Mode)</label>
+                        <select id="setting2FAMode" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none focus:border-amber-500 font-semibold">
+                            <option value="numbers">مطابقة الأرقام (3 خيارات عشوائية في إشعار الإيميل)</option>
+                            <option value="yesno">موافقة نعم / لا في إشعار الإيميل</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إعدادات الكورسات الثلاثة -->
+            <div id="courseSettingsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- تملأ ديناميكياً -->
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="saveAdminSettings()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white font-black text-base shadow-xl hover:opacity-95 transition flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>حفظ جميع التعديلات وتطبيقها فوراً</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800/80 py-8 px-4 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 أكاديمية المستقبل للبرمجة والذكاء الاصطناعي والروبوتكس. جميع الحقوق محفوظة.</p>
+            <button onclick="openAdminLoginModal()" class="hover:text-indigo-400 font-semibold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-xs"></i>
+                <span>دخول الإدارة</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- النوافذ المنبثقة (Modals) -->
+    <!-- ========================================== -->
+
+    <!-- 1. نافذة نجاح الحجز وعرض الكود -->
+    <div id="bookingSuccessModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-7 text-center border border-emerald-500/40 shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-black text-emerald-400 mb-2">تم التسجيل بنجاح!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-300 mb-5">احتفظ بهذا الكود جيداً لتأكيد الحجز ومتابعة الحضور والغياب في الأكاديمية.</p>
+            
+            <div class="p-4 rounded-2xl bg-slate-900 border border-dashed border-cyan-500/60 mb-5">
+                <span class="text-xs text-slate-400 block mb-1">كود الطالب الفريد</span>
+                <div id="generatedCodeDisplay" class="text-3xl font-black tracking-widest text-cyan-400 font-mono">RB-0000</div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="copyStudentCode()" class="w-full py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copyCodeBtnText">نسخ الكود</span>
+                </button>
+                <button onclick="closeModal('bookingSuccessModal')" class="w-full py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold transition">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة تسجيل دخول الأدمن (الخطوة 1: الباسورد والإيميل) -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-7 border border-indigo-500/30 shadow-2xl relative">
+            <button onclick="closeModal('adminLoginModal')" class="absolute left-5 top-5 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-xl font-black">دخول لوحة تحكم الأدمن</h3>
+                <p class="text-xs text-slate-400 mt-1">محمي بنظام التحقق بخطوتين (Number Matching)</p>
+            </div>
+
+            <!-- تلميح للتجربة -->
+            <div class="mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs">
+                <span class="font-bold">بيانات الدخول الافتراضية:</span><br>
+                كلمة المرور: <code class="font-mono font-bold">admin123</code> | الإيميل: <code class="font-mono font-bold">mahmoudkhafagy533@gmail.com</code>
+            </div>
+
+            <div id="adminLoginError" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold border border-rose-500/30"></div>
+
+            <form onsubmit="handleAdminStep1(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••" dir="ltr" class="w-full text-right px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5">البريد الإلكتروني المسجل</label>
+                    <input type="email" id="loginEmail" required placeholder="mahmoudkhafagy533@gmail.com" dir="ltr" class="w-full text-right px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 outline-none focus:border-indigo-500">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg transition">متابعة للتحقق بخطوتين</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. نافذة التحقق بخطوتين (Number Matching Simulation + إشعار البريد) -->
+    <div id="twoFactorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl w-full">
+            <!-- شاشة الموقع الرئيسية -->
+            <div class="glass-card rounded-3xl p-6 text-center border border-indigo-500/40 shadow-2xl flex flex-col justify-center">
+                <span class="text-xs font-bold text-indigo-400 mb-2">الخطوة 2: مطابقة الرقم</span>
+                <h4 class="text-lg font-black mb-2">الرقم المعروض على الموقع</h4>
+                <p class="text-xs text-slate-400 mb-5">اختر هذا الرقم من إشعار البريد الإلكتروني لتأكيد هويتك والدخول.</p>
+                <div id="siteTargetNumber" class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center text-4xl font-black shadow-2xl mb-4">
+                    42
+                </div>
+                <button onclick="closeModal('twoFactorModal')" class="text-xs text-slate-400 hover:text-white mt-2">إلغاء المحاولة</button>
+            </div>
+
+            <!-- محاكاة إشعار البريد الإلكتروني -->
+            <div class="bg-slate-900 rounded-3xl p-6 border border-cyan-500/50 shadow-2xl relative overflow-hidden">
+                <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-800">
+                    <div class="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div>
+                        <h5 class="text-sm font-bold text-white">إشعار البريد الإلكتروني (محاكاة)</h5>
+                        <p class="text-[10px] text-slate-400">مُرسل إلى: <span id="twoFactorEmailLabel" class="text-cyan-400 font-mono">mahmoudkhafagy533@gmail.com</span></p>
+                    </div>
+                </div>
+                <p id="twoFactorPromptText" class="text-xs text-slate-300 mb-4 leading-relaxed">
+                    تم رصد محاولة دخول إلى لوحة تحكم الأدمن. الرجاء الضغط على <span class="text-cyan-400 font-bold">الرقم المطابق</span> للرقم الظاهر على شاشة الموقع:
+                </p>
+                <div id="emailNumberChoices" class="grid grid-cols-3 gap-3 mb-4">
+                    <!-- 3 أرقام عشوائية أو أزرار نعم/لا -->
+                </div>
+                <div id="twoFactorError" class="hidden p-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold text-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. نافذة إضافة طالب يدوياً من الأدمن -->
+    <div id="addStudentModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-emerald-500/30 relative">
+            <button onclick="closeModal('addStudentModal')" class="absolute left-5 top-5 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 class="text-xl font-black mb-4">إضافة طالب يدوياً</h3>
+            <form onsubmit="handleAdminAddStudent(event)" class="space-y-3">
+                <select id="adminAddCourse" required class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                    <option value="robotics">كورس الروبوتكس والـ AI (الأردوينو)</option>
+                    <option value="python">كورس بايثون (الأساسيات وهياكل البيانات)</option>
+                    <option value="bac1">البكالوريا - الصف الأول</option>
+                    <option value="bac2">البكالوريا - الصف الثاني</option>
+                </select>
+                <input type="text" id="adminAddName" required placeholder="الاسم الكامل" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                <input type="tel" id="adminAddPhone" required placeholder="رقم الهاتف" dir="ltr" class="w-full text-right px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                <input type="email" id="adminAddEmail" required placeholder="البريد الإلكتروني" dir="ltr" class="w-full text-right px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                <input type="text" id="adminAddAge" required placeholder="السن / الصف الدراسي" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">إضافة الطالب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- رسالة Toast سريعة -->
+    <div id="toastNotification" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-2xl border border-indigo-500/40 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-cyan-400"></i>
+        <span id="toastText"></span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- المنطق البرمجي (JavaScript) -->
+    <!-- ========================================== -->
+    <!-- المنطق البرمجي (JavaScript + Firebase v10) -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // إعدادات مشروع Firebase الحقيقية للمستخدم
+        const firebaseConfig = {
+            apiKey: "AIzaSyBJ-jlT40AADoujH-B-B1wQdFP-hY-6nEI",
+            authDomain: "acadimy-143cc.firebaseapp.com",
+            projectId: "acadimy-143cc",
+            storageBucket: "acadimy-143cc.firebasestorage.app",
+            messagingSenderId: "72505382205",
+            appId: "1:72505382205:web:e19b29e1b767b5a16b2154",
+            measurementId: "G-RQC60N14F8"
+        };
+
+        let db = null;
+        let isFirestoreConnected = false;
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            try { getAnalytics(app); } catch (e) { /* Analytics اختياري */ }
+            db = getFirestore(app);
+        } catch (err) {
+            console.warn("Firebase initialization fallback to localStorage:", err);
+        }
+
+        // --- الإعدادات الافتراضية للمنصة ---
+        const DEFAULT_SETTINGS = {
+            adminEmail: 'mahmoudkhafagy533@gmail.com',
+            adminPass: 'admin123',
+            twoFAMode: 'numbers', // 'numbers' or 'yesno'
+            courses: {
+                robotics: {
+                    id: 'robotics',
+                    title: 'كورس الروبوتكس والـ AI (الأردوينو)',
+                    badge: 'خصم 50%',
+                    duration: '3 شهور',
+                    target: 'من 12 إلى 17 سنة',
+                    price: 1500,
+                    oldPrice: 3000,
+                    priceUnit: 'جنيه',
+                    description: 'تنفيذ 12 مشروعاً عملياً بالأردوينو على أرض الواقع، ليتمكن الطالب من التعامل مع الأردوينو والبرمجة وحل مشاكل البيئة والمجتمع بالذكاء الاصطناعي.',
+                    visible: true,
+                    icon: 'fa-robot',
+                    accent: 'cyan'
+                },
+                bac: {
+                    id: 'bac',
+                    title: 'كورس البكالوريا (ذكاء اصطناعي)',
+                    badge: 'إشراف 3 مهندسين AI',
+                    duration: 'طوال العام الدراسي',
+                    target: 'الصف الأول والثاني بكالوريا',
+                    price: 200,
+                    price2: 250,
+                    oldPrice: null,
+                    priceUnit: 'جنيه / شهرياً',
+                    description: 'شرح منهج البكالوريا كاملاً ومتكاملاً بإشراف وتعاون 3 مهندسي ذكاء اصطناعي لتأهيل الطالب لدخول المجال وليس النجاح في المنهج فقط.',
+                    visible: true,
+                    icon: 'fa-brain',
+                    accent: 'indigo'
+                },
+                python: {
+                    id: 'python',
+                    title: 'كورس بايثون (الأساسيات الكاملة)',
+                    badge: 'عرض خاص',
+                    duration: 'شهر ونصف',
+                    target: 'مبتدئ / لجميع الأعمار',
+                    price: 1000,
+                    oldPrice: 1500,
+                    priceUnit: 'جنيه',
+                    description: 'شرح أساسيات بايثون من البداية (print) وحتى الدوال (functions)، شاملة الجمل الشرطية (if)، الحلقات التكرارية (for / while / nested loops)، القوائم (lists)، القواميس (dictionaries)، وهياكل البيانات الأساسية.',
+                    visible: true,
+                    icon: 'fa-brands fa-python',
+                    accent: 'emerald'
+                }
+            }
+        };
+
+        // --- حالة التطبيق (State) ---
+        let settings = JSON.parse(localStorage.getItem('academy_settings')) || DEFAULT_SETTINGS;
+        if (!settings.twoFAMode) settings.twoFAMode = 'numbers';
+        let students = JSON.parse(localStorage.getItem('academy_students')) || [];
+        let currentAdminTab = 'all';
+        let current2FATarget = null;
+
+        function updateConnectionBadge() {
+            const badge = document.getElementById('firebaseStatusBadge');
+            if (!badge) return;
+            if (isFirestoreConnected) {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                badge.innerHTML = '<i class="fa-solid fa-cloud"></i><span>متصل بـ Firebase Firestore</span>';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                badge.innerHTML = '<i class="fa-solid fa-hard-drive"></i><span>وضع محلي (localStorage)</span>';
+            }
+        }
+
+        // جلب الحجوزات من Cloud Firestore مع Fallback للتخزين المحلي
+        async function loadBookingsFromFirestore() {
+            if (!db) {
+                isFirestoreConnected = false;
+                updateConnectionBadge();
+                return;
+            }
+            try {
+                const q = query(collection(db, 'bookings'), orderBy('timestamp', 'desc'));
+                const snapshot = await getDocs(q);
+                const cloudStudents = [];
+                snapshot.forEach(docSnap => {
+                    cloudStudents.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                students = cloudStudents;
+                localStorage.setItem('academy_students', JSON.stringify(students));
+                isFirestoreConnected = true;
+            } catch (err) {
+                console.warn("Firestore unavailable or permission denied, using localStorage fallback:", err);
+                isFirestoreConnected = false;
+            }
+            updateConnectionBadge();
+            if (!document.getElementById('adminDashboardView').classList.contains('hidden')) {
+                updateAdminStats();
+                renderAdminTable();
+            }
+        }
+
+        // حفظ البيانات في التخزين المحلي
+        function saveLocalData() {
+            localStorage.setItem('academy_settings', JSON.stringify(settings));
+            localStorage.setItem('academy_students', JSON.stringify(students));
+        }
+
+        // --- التهيئة عند تحميل الصفحة ---
+        window.addEventListener('DOMContentLoaded', async () => {
+            renderPublicCourses();
+            populateBookingDropdown();
+            toggleBacGradeField();
+            await loadBookingsFromFirestore();
+        });
+
+        // --- تبديل الوضع الليلي والنهاري ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                icon.className = 'fa-solid fa-moon text-indigo-600 text-lg';
+            } else {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                icon.className = 'fa-solid fa-sun text-amber-400 text-lg';
+            }
+        }
+
+        // --- عرض إشعار Toast ---
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // --- فتح/إغلاق النوافذ المنبثقة ---
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // --- عرض الكورسات في الواجهة العامة ---
+        function renderPublicCourses() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+
+            Object.values(settings.courses).forEach(course => {
+                if (!course.visible) return;
+
+                let priceHTML = '';
+                if (course.id === 'bac') {
+                    priceHTML = `
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-400">الصف الأول:</span>
+                                <span class="font-black text-indigo-400 text-lg">${course.price} جنيه/شهر</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-400">الصف الثاني:</span>
+                                <span class="font-black text-cyan-400 text-lg">${course.price2} جنيه/شهر</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    priceHTML = `
+                        <div class="flex items-baseline gap-3">
+                            <span class="text-3xl font-black text-${course.accent}-400">${course.price}</span>
+                            <span class="text-sm font-bold text-slate-400">${course.priceUnit}</span>
+                            ${course.oldPrice ? `<span class="text-sm text-rose-400 line-through font-semibold mr-auto">${course.oldPrice} جنيه</span>` : ''}
+                        </div>
+                    `;
+                }
+
+                const card = `
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-${course.accent}-500/60 transition duration-300 shadow-xl group relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-${course.accent}-500/15 text-${course.accent}-400 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                                    <i class="fa-solid ${course.icon}"></i>
+                                </div>
+                                ${course.badge ? `<span class="px-3 py-1 rounded-full bg-${course.accent}-500/15 text-${course.accent}-400 text-xs font-extrabold border border-${course.accent}-500/30">${course.badge}</span>` : ''}
+                            </div>
+                            <h4 class="text-xl font-black mb-3">${course.title}</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-300 leading-relaxed mb-5">${course.description}</p>
+                            
+                            <div class="space-y-2 mb-6 text-xs font-bold text-slate-500 dark:text-slate-400">
+                                <div class="flex items-center gap-2"><i class="fa-regular fa-clock text-${course.accent}-400 w-4"></i><span>المدة: ${course.duration}</span></div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-user-graduate text-${course.accent}-400 w-4"></i><span>الفئة المستهدفة: ${course.target}</span></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+                            <div class="mb-4">${priceHTML}</div>
+                            <button onclick="selectCourseForBooking('${course.id}')" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                                <span>احجز هذا الكورس</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function populateBookingDropdown() {
+            const select = document.getElementById('studentCourse');
+            select.innerHTML = '';
+            Object.values(settings.courses).forEach(course => {
+                if (course.visible) {
+                    const opt = document.createElement('option');
+                    opt.value = course.id;
+                    opt.textContent = course.title;
+                    select.appendChild(opt);
+                }
+            });
+            document.getElementById('bac1PriceTag').textContent = `${settings.courses.bac.price} جنيه/شهر`;
+            document.getElementById('bac2PriceTag').textContent = `${settings.courses.bac.price2} جنيه/شهر`;
+        }
+
+        function selectCourseForBooking(courseId) {
+            document.getElementById('studentCourse').value = courseId;
+            toggleBacGradeField();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleBacGradeField() {
+            const val = document.getElementById('studentCourse').value;
+            const wrapper = document.getElementById('bacGradeWrapper');
+            if (val === 'bac') {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        // --- توليد كود طالب فريد (ARD / BAC1 / BAC2 / PY) ---
+        function generateUniqueCode(courseKey, subGrade = '') {
+            let prefix = 'PY';
+            if (courseKey === 'robotics') prefix = 'ARD';
+            else if (courseKey === 'bac') prefix = subGrade.includes('الثاني') ? 'BAC2' : 'BAC1';
+
+            let code;
+            do {
+                const rand = Math.floor(1000 + Math.random() * 9000);
+                code = `${prefix}-${rand}`;
+            } while (students.some(s => s.code === code));
+            return code;
+        }
+
+        // --- معالجة إرسال نموذج الحجز وحفظه في Firestore ---
+        async function handleBookingSubmit(e) {
+            e.preventDefault();
+            const errBox = document.getElementById('bookingErrorBox');
+            const errText = document.getElementById('bookingErrorText');
+            errBox.classList.add('hidden');
+
+            const courseId = document.getElementById('studentCourse').value;
+            const name = document.getElementById('studentName').value.trim();
+            const phone = document.getElementById('studentPhone').value.trim();
+            const email = document.getElementById('studentEmail').value.trim();
+            const age = document.getElementById('studentAge').value.trim();
+
+            // تحديث القائمة من السحابة قبل التحقق من التكرار إن أمكن
+            await loadBookingsFromFirestore();
+
+            // التحقق من عدم تكرار رقم الهاتف أو الاسم الكامل
+            const duplicatePhone = students.some(s => s.phone === phone);
+            const duplicateName = students.some(s => s.name.toLowerCase() === name.toLowerCase());
+
+            if (duplicatePhone) {
+                errText.textContent = 'عذراً، رقم الهاتف هذا مسجل مسبقاً في قاعدة البيانات! لا يُسمح بتكرار الرقم.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (duplicateName) {
+                errText.textContent = 'عذراً، هذا الاسم مسجل مسبقاً! يرجى كتابة الاسم الرباعي أو التحقق من تسجيلك السابق.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            let courseLabel = settings.courses[courseId].title;
+            let subGrade = '';
+            let price = settings.courses[courseId].price;
+
+            if (courseId === 'bac') {
+                subGrade = document.querySelector('input[name="bacGrade"]:checked').value;
+                courseLabel = `البكالوريا (${subGrade})`;
+                price = subGrade.includes('الأول') ? settings.courses.bac.price : settings.courses.bac.price2;
+            }
+
+            const bookingData = {
+                code: generateUniqueCode(courseId, subGrade),
+                name,
+                phone,
+                email,
+                age,
+                courseId,
+                subGrade,
+                courseLabel,
+                price: Number(price),
+                status: 'بانتظار الدفع',
+                createdAt: new Date().toLocaleDateString('ar-EG'),
+                timestamp: Date.now()
+            };
+
+            let savedId = Date.now().toString();
+            if (db && isFirestoreConnected) {
+                try {
+                    const docRef = await addDoc(collection(db, 'bookings'), bookingData);
+                    savedId = docRef.id;
+                } catch (err) {
+                    console.warn("Failed saving to Firestore, falling back to localStorage:", err);
+                    isFirestoreConnected = false;
+                    updateConnectionBadge();
+                }
+            }
+
+            const newStudent = { id: savedId, ...bookingData };
+            students.unshift(newStudent);
+            saveLocalData();
+
+            document.getElementById('generatedCodeDisplay').textContent = newStudent.code;
+            document.getElementById('copyCodeBtnText').textContent = 'نسخ الكود';
+            document.getElementById('bookingSuccessModal').classList.remove('hidden');
+            document.getElementById('bookingForm').reset();
+            toggleBacGradeField();
+        }
+
+        function copyStudentCode() {
+            const code = document.getElementById('generatedCodeDisplay').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            document.getElementById('copyCodeBtnText').textContent = 'تم النسخ بنجاح ✓';
+            showToast('تم نسخ كود الطالب: ' + code);
+        }
+
+        // ==========================================
+        // نظام دخول الأدمن والتحقق بخطوتين (2FA)
+        // ==========================================
+        function openAdminLoginModal() {
+            document.getElementById('adminLoginError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+
+        function handleAdminStep1(e) {
+            e.preventDefault();
+            const pass = document.getElementById('loginPassword').value;
+            const email = document.getElementById('loginEmail').value.trim();
+            const err = document.getElementById('adminLoginError');
+
+            if (pass === settings.adminPass && email.toLowerCase() === settings.adminEmail.toLowerCase()) {
+                closeModal('adminLoginModal');
+                startTwoFactorChallenge();
+            } else {
+                err.textContent = 'كلمة المرور أو البريد الإلكتروني غير صحيح!';
+                err.classList.remove('hidden');
+            }
+        }
+
+        function startTwoFactorChallenge() {
+            document.getElementById('twoFactorEmailLabel').textContent = settings.adminEmail;
+            document.getElementById('twoFactorError').classList.add('hidden');
+            const container = document.getElementById('emailNumberChoices');
+            const promptEl = document.getElementById('twoFactorPromptText');
+            const targetBox = document.getElementById('siteTargetNumber');
+            container.innerHTML = '';
+
+            if (settings.twoFAMode === 'yesno') {
+                targetBox.textContent = '؟';
+                promptEl.innerHTML = 'هل أنت من يحاول تسجيل الدخول الآن إلى لوحة تحكم الأدمن؟ اضغط <span class="text-emerald-400 font-bold">نعم</span> للدخول أو <span class="text-rose-400 font-bold">لا</span> للرفض.';
+                container.className = 'grid grid-cols-2 gap-3 mb-4';
+
+                const yesBtn = document.createElement('button');
+                yesBtn.type = 'button';
+                yesBtn.className = 'py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xl font-black transition';
+                yesBtn.textContent = 'نعم، أنا';
+                yesBtn.onclick = () => verifyTwoFactorYesNo(true);
+
+                const noBtn = document.createElement('button');
+                noBtn.type = 'button';
+                noBtn.className = 'py-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xl font-black transition';
+                noBtn.textContent = 'لا، ارفض';
+                noBtn.onclick = () => verifyTwoFactorYesNo(false);
+
+                container.appendChild(yesBtn);
+                container.appendChild(noBtn);
+            } else {
+                current2FATarget = Math.floor(10 + Math.random() * 89);
+                targetBox.textContent = current2FATarget;
+                promptEl.innerHTML = 'تم رصد محاولة دخول إلى لوحة تحكم الأدمن. الرجاء الضغط على <span class="text-cyan-400 font-bold">الرقم المطابق</span> للرقم الظاهر على شاشة الموقع:';
+                container.className = 'grid grid-cols-3 gap-3 mb-4';
+
+                const choices = [current2FATarget];
+                while (choices.length < 3) {
+                    const n = Math.floor(10 + Math.random() * 89);
+                    if (!choices.includes(n)) choices.push(n);
+                }
+                choices.sort(() => Math.random() - 0.5);
+
+                choices.forEach(num => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'py-4 rounded-2xl bg-slate-800 hover:bg-cyan-600 text-white text-2xl font-black border border-slate-700 hover:border-cyan-400 transition transform hover:scale-105';
+                    btn.textContent = num;
+                    btn.onclick = () => verifyTwoFactor(num);
+                    container.appendChild(btn);
+                });
+            }
+
+            document.getElementById('twoFactorModal').classList.remove('hidden');
+        }
+
+        function verifyTwoFactorYesNo(approved) {
+            if (approved) {
+                closeModal('twoFactorModal');
+                showAdminDashboard();
+                showToast('تم التحقق بنجاح! أهلاً بك في لوحة التحكم.');
+            } else {
+                closeModal('twoFactorModal');
+                showToast('تم رفض محاولة الدخول.');
+            }
+        }
+
+        function verifyTwoFactor(selectedNum) {
+            if (selectedNum === current2FATarget) {
+                closeModal('twoFactorModal');
+                showAdminDashboard();
+                showToast('تم التحقق بخطوتين بنجاح! أهلاً بك في لوحة التحكم.');
+            } else {
+                const err = document.getElementById('twoFactorError');
+                err.textContent = 'رقم خاطئ! تم رفض الدخول، جاري توليد أرقام جديدة...';
+                err.classList.remove('hidden');
+                setTimeout(() => startTwoFactorChallenge(), 1200);
+            }
+        }
+
+        // ==========================================
+        // لوحة تحكم الأدمن
+        // ==========================================
+        function showPublicView() {
+            document.getElementById('publicView').classList.remove('hidden');
+            document.getElementById('adminDashboardView').classList.add('hidden');
+        }
+
+        async function showAdminDashboard() {
+            document.getElementById('publicView').classList.add('hidden');
+            document.getElementById('adminDashboardView').classList.remove('hidden');
+            await loadBookingsFromFirestore();
+            updateAdminStats();
+            switchAdminTab('all');
+            renderSettingsForm();
+        }
+
+        function logoutAdmin() {
+            showPublicView();
+            showToast('تم تسجيل الخروج من لوحة التحكم.');
+        }
+
+        function updateAdminStats() {
+            const robotics = students.filter(s => s.courseId === 'robotics').length;
+            const python = students.filter(s => s.courseId === 'python').length;
+            const bac = students.filter(s => s.courseId === 'bac').length;
+            const revenue = students.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+
+            document.getElementById('statTotalStudents').textContent = students.length;
+            document.getElementById('statRobotics').textContent = robotics;
+            document.getElementById('statPython').textContent = python;
+            document.getElementById('statBac').textContent = bac;
+            document.getElementById('statRevenue').textContent = `${revenue.toLocaleString('ar-EG')} جنيه`;
+        }
+
+        function switchAdminTab(tab) {
+            currentAdminTab = tab;
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                if (!btn.id.includes('settings')) {
+                    btn.classList.add('bg-slate-200', 'dark:bg-slate-800');
+                }
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn && tab !== 'settings') {
+                activeBtn.classList.remove('bg-slate-200', 'dark:bg-slate-800');
+                activeBtn.classList.add('bg-indigo-600', 'text-white');
+            }
+
+            if (tab === 'settings') {
+                document.getElementById('adminStudentsSection').classList.add('hidden');
+                document.getElementById('adminSettingsSection').classList.remove('hidden');
+            } else {
+                document.getElementById('adminSettingsSection').classList.add('hidden');
+                document.getElementById('adminStudentsSection').classList.remove('hidden');
+                document.getElementById('bacGradeFilter').classList.add('hidden');
+                renderAdminTable();
+            }
+        }
+
+        function filterStudentsByTab(list, tab) {
+            if (tab === 'all') return list;
+            if (tab === 'bac1') return list.filter(s => s.courseId === 'bac' && s.subGrade && s.subGrade.includes('الأول'));
+            if (tab === 'bac2') return list.filter(s => s.courseId === 'bac' && s.subGrade && s.subGrade.includes('الثاني'));
+            return list.filter(s => s.courseId === tab);
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminStudentsTableBody');
+            const search = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+
+            let filtered = filterStudentsByTab(students, currentAdminTab).filter(s => {
+                if (search) {
+                    return s.name.toLowerCase().includes(search) ||
+                           s.phone.includes(search) ||
+                           s.code.toLowerCase().includes(search);
+                }
+                return true;
+            });
+
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                document.getElementById('emptyTableMessage').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('emptyTableMessage').classList.add('hidden');
+
+            filtered.forEach(s => {
+                const statusColor = s.status === 'تم الدفع' ? 'bg-emerald-500/15 text-emerald-400' : (s.status === 'حاضر' ? 'bg-cyan-500/15 text-cyan-400' : 'bg-amber-500/15 text-amber-400');
+                const row = `
+                    <tr class="hover:bg-slate-100/50 dark:hover:bg-slate-800/40 transition">
+                        <td class="py-3.5 px-3 font-mono font-bold text-cyan-400">${s.code}</td>
+                        <td class="py-3.5 px-3 font-bold">${s.name}</td>
+                        <td class="py-3.5 px-3 font-mono" dir="ltr">${s.phone}</td>
+                        <td class="py-3.5 px-3 text-xs font-semibold">${s.courseLabel}</td>
+                        <td class="py-3.5 px-3 text-xs">${s.age}</td>
+                        <td class="py-3.5 px-3">
+                            <select onchange="updateStudentStatus('${s.id}', this.value)" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent outline-none cursor-pointer ${statusColor}">
+                                <option value="بانتظار الدفع" ${s.status === 'بانتظار الدفع' ? 'selected' : ''}>بانتظار الدفع</option>
+                                <option value="تم الدفع" ${s.status === 'تم الدفع' ? 'selected' : ''}>تم الدفع</option>
+                                <option value="حاضر" ${s.status === 'حاضر' ? 'selected' : ''}>حاضر</option>
+                                <option value="غائب" ${s.status === 'غائب' ? 'selected' : ''}>غائب</option>
+                            </select>
+                        </td>
+                        <td class="py-3.5 px-3 text-xs text-slate-400">${s.createdAt}</td>
+                        <td class="py-3.5 px-3 text-center">
+                            <button onclick="deleteStudent('${s.id}')" class="p-2 rounded-lg text-rose-400 hover:bg-rose-500/15 transition" title="حذف الطالب">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        async function updateStudentStatus(id, newStatus) {
+            const st = students.find(s => s.id === id);
+            if (!st) return;
+            st.status = newStatus;
+            saveLocalData();
+
+            if (db && isFirestoreConnected) {
+                try {
+                    await updateDoc(doc(db, 'bookings', id), { status: newStatus });
+                } catch (err) {
+                    console.warn("Firestore update failed:", err);
+                }
+            }
+            renderAdminTable();
+            showToast(`تم تحديث حالة ${st.name} إلى "${newStatus}"`);
+        }
+
+        async function deleteStudent(id) {
+            students = students.filter(s => s.id !== id);
+            saveLocalData();
+
+            if (db && isFirestoreConnected) {
+                try {
+                    await deleteDoc(doc(db, 'bookings', id));
+                } catch (err) {
+                    console.warn("Firestore delete failed:", err);
+                }
+            }
+            updateAdminStats();
+            renderAdminTable();
+            showToast('تم حذف الطالب بنجاح.');
+        }
+
+        function openAddStudentModal() {
+            document.getElementById('addStudentModal').classList.remove('hidden');
+        }
+
+        async function handleAdminAddStudent(e) {
+            e.preventDefault();
+            const cVal = document.getElementById('adminAddCourse').value;
+            const courseId = cVal.startsWith('bac') ? 'bac' : cVal;
+            const subGrade = cVal === 'bac1' ? 'الصف الأول بكالوريا' : (cVal === 'bac2' ? 'الصف الثاني بكالوريا' : '');
+            const price = cVal === 'bac1' ? settings.courses.bac.price : (cVal === 'bac2' ? settings.courses.bac.price2 : settings.courses[courseId].price);
+
+            const bookingData = {
+                code: generateUniqueCode(courseId, subGrade),
+                name: document.getElementById('adminAddName').value.trim(),
+                phone: document.getElementById('adminAddPhone').value.trim(),
+                email: document.getElementById('adminAddEmail').value.trim(),
+                age: document.getElementById('adminAddAge').value.trim(),
+                courseId,
+                subGrade,
+                courseLabel: subGrade ? `البكالوريا (${subGrade})` : settings.courses[courseId].title,
+                price: Number(price),
+                status: 'تم الدفع',
+                createdAt: new Date().toLocaleDateString('ar-EG'),
+                timestamp: Date.now()
+            };
+
+            let savedId = Date.now().toString();
+            if (db && isFirestoreConnected) {
+                try {
+                    const docRef = await addDoc(collection(db, 'bookings'), bookingData);
+                    savedId = docRef.id;
+                } catch (err) {
+                    console.warn("Firestore add failed:", err);
+                }
+            }
+
+            const newStudent = { id: savedId, ...bookingData };
+            students.unshift(newStudent);
+            saveLocalData();
+            updateAdminStats();
+            renderAdminTable();
+            closeModal('addStudentModal');
+            e.target.reset();
+            showToast(`تمت إضافة الطالب ${newStudent.name} بالكود ${newStudent.code}`);
+        }
+
+        // --- تصدير إلى ملف Excel / CSV (يدعم اللغة العربية UTF-8 BOM) ---
+        function exportToCSV(scope) {
+            const list = filterStudentsByTab(students, scope);
+            let fileName = 'جميع_الطلاب.csv';
+            if (scope === 'robotics') fileName = 'طلاب_الروبوتكس.csv';
+            else if (scope === 'python') fileName = 'طلاب_بايثون.csv';
+            else if (scope === 'bac1') fileName = 'بكالوريا_الصف_الأول.csv';
+            else if (scope === 'bac2') fileName = 'بكالوريا_الصف_الثاني.csv';
+
+            if (list.length === 0) {
+                showToast('لا توجد بيانات لتصديرها في هذا القسم.');
+                return;
+            }
+
+            const headers = ['كود الطالب', 'الاسم الكامل', 'رقم الهاتف', 'البريد الإلكتروني', 'الكورس / الصف', 'السن / المرحلة', 'السعر', 'الحالة', 'تاريخ الحجز'];
+            const rows = list.map(s => [
+                s.code, `"${s.name}"`, `="${s.phone}"`, s.email, `"${s.courseLabel}"`, `"${s.age}"`, s.price, s.status, s.createdAt
+            ].join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير ملف Excel بنجاح!');
+        }
+
+        // --- إدارة محتوى الموقع من الأدمن ---
+        function renderSettingsForm() {
+            document.getElementById('settingAdminEmail').value = settings.adminEmail;
+            document.getElementById('settingAdminPass').value = settings.adminPass;
+            document.getElementById('setting2FAMode').value = settings.twoFAMode || 'numbers';
+
+            const container = document.getElementById('courseSettingsContainer');
+            container.innerHTML = '';
+
+            Object.values(settings.courses).forEach(c => {
+                container.innerHTML += `
+                    <div class="glass-card rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-700/50 pb-2">
+                            <h4 class="font-black text-base">${c.title}</h4>
+                            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                                <input type="checkbox" id="set_vis_${c.id}" ${c.visible ? 'checked' : ''} class="accent-emerald-500 w-4 h-4">
+                                <span>ظاهر</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400">السعر الحالي ${c.id === 'bac' ? '(الصف الأول)' : ''}</label>
+                            <input type="number" id="set_price_${c.id}" value="${c.price}" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-700 text-sm">
+                        </div>
+                        ${c.id === 'bac' ? `
+                        <div>
+                            <label class="text-xs text-slate-400">سعر الصف الثاني بكالوريا</label>
+                            <input type="number" id="set_price2_bac" value="${c.price2}" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-700 text-sm">
+                        </div>` : `
+                        <div>
+                            <label class="text-xs text-slate-400">السعر قبل الخصم (اختياري)</label>
+                            <input type="number" id="set_oldprice_${c.id}" value="${c.oldPrice || ''}" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-700 text-sm">
+                        </div>`}
+                        <div>
+                            <label class="text-xs text-slate-400">المدة</label>
+                            <input type="text" id="set_dur_${c.id}" value="${c.duration}" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-700 text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400">الوصف</label>
+                            <textarea id="set_desc_${c.id}" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-700 text-xs">${c.description}</textarea>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveAdminSettings() {
+            settings.adminEmail = document.getElementById('settingAdminEmail').value.trim();
+            settings.adminPass = document.getElementById('settingAdminPass').value;
+            settings.twoFAMode = document.getElementById('setting2FAMode').value;
+
+            ['robotics', 'bac', 'python'].forEach(id => {
+                const c = settings.courses[id];
+                c.visible = document.getElementById(`set_vis_${id}`).checked;
+                c.price = Number(document.getElementById(`set_price_${id}`).value);
+                c.duration = document.getElementById(`set_dur_${id}`).value;
+                c.description = document.getElementById(`set_desc_${id}`).value;
+                if (id === 'bac') {
+                    c.price2 = Number(document.getElementById('set_price2_bac').value);
+                } else {
+                    const oldVal = document.getElementById(`set_oldprice_${id}`).value;
+                    c.oldPrice = oldVal ? Number(oldVal) : null;
+                }
+            });
+
+            saveLocalData();
+            renderPublicCourses();
+            populateBookingDropdown();
+            showToast('تم حفظ جميع الإعدادات وتحديث واجهة الموقع فوراً!');
+        }
+
+        // إتاحة الدوال على النطاق العام window لأن السكربت يعمل بنظام ES Modules
+        Object.assign(window, {
+            showPublicView,
+            toggleTheme,
+            openAdminLoginModal,
+            closeModal,
+            selectCourseForBooking,
+            toggleBacGradeField,
+            handleBookingSubmit,
+            copyStudentCode,
+            handleAdminStep1,
+            switchAdminTab,
+            renderAdminTable,
+            updateStudentStatus,
+            deleteStudent,
+            openAddStudentModal,
+            handleAdminAddStudent,
+            exportToCSV,
+            saveAdminSettings,
+            logoutAdmin
+        });
+    </script>
+</body>
+</html>
